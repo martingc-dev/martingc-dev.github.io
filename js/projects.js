@@ -33,6 +33,7 @@ window.PROJECTS = [
     ],
     credit: "Arte: assets de terceros (itch.io)",
     cover: "assets/projects/elementals/cover.jpg",
+    coverAlt: "Combate de Elementals: el Elemental de Fuego contra un gólem de hielo, con la mano de cartas abajo",
     preview: "assets/projects/elementals/preview.webm",
     links: { itch: "https://mrlegotl.itch.io/elementals", github: "", gdd: "assets/projects/elementals/GDD_Elementals.pdf" }
   },

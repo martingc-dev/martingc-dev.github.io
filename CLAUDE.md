@@ -63,7 +63,7 @@ Campos de un proyecto: `slug, title, featured, date, genre, role, team, duration
 - Frase de la portada: «Game designer que programa. / Programador que piensa en el jugador.» Alternativa guardada en un comentario de `index.html`: «Del documento de diseño al código jugable, en Unity y C#.»
 
 ## Estado actual
-_Última actualización: 2026-12-02_
+_Última actualización: 2026-12-03_
 
 **Publicado:** repo público `martingc-dev/martingc-dev.github.io`, Pages desde `main` / `(root)`. En línea en https://martingc-dev.github.io (verificado 2026-11-19).
 
@@ -82,7 +82,17 @@ _Última actualización: 2026-12-02_
 6a) HTML de la tarjeta de Elementals ✅ (2026-11-24): `<article class="project reveal">` con `project__media` (img) + `project__body` (meta, title, pitch, facts, tags, list, credit, links). Aprendió `<article>`, `<img>` (src/alt/loading), `target="_blank" rel="noopener"`, rutas relativas, **`<a>` para navegar vs `<button>` para acciones**. Parte del HTML apareció escrito sin que Martín lo escribiera (¿Copilot/otra sesión?); se le recomendó desactivar Copilot mientras aprende.
 6b) CSS de la tarjeta ✅ (2026-11-24): grid (`fr`, `gap`, `align-items`), `aspect-ratio`, `object-fit`, `overflow`, media query a 860px, flexbox (`flex-wrap`, `gap` doble), etiquetas en píldora (`border-radius: 999px`); reutilizó por su cuenta el patrón de `.xp__list`. Comprobado a 1366px (2 columnas) y 375px (1 columna, sin scroll horizontal).
 
-**Siguiente ejercicio:** 6c) JavaScript: generar las tarjetas desde `js/projects.js` (añadir campo `gdd` a `links`), y luego datos de Dissonant y Ludophatik. Portada hecha: `assets/projects/elementals/cover.jpg`. (Detalles mínimos opcionales: espacio tras la coma en el `clamp` de `.xp-card`, línea en blanco antes del comentario «Experiencia».)
+6c) JavaScript en `js/render.js` (cargado entre `data.js` y `main.js`), por pasos:
+- 6c-1 ✅ datos de Elementals en `projects.js` (con `gdd`).
+- 6c-2 ✅ (2026-12-02) primer bucle: `forEach` + función flecha + `if (project.featured)` + `console.log` (comparado con C#). Lo escribió Martín.
+- 6c-3 ✅ `getElementById("featured")`, template literal `${}`, `insertAdjacentHTML("beforeend", …)`; contenedor `<div class="projects" id="featured">` bajo la tarjeta estática. Lo escribió Martín con el código explicado.
+- 6c-4 ✅ (2026-12-03, **lo escribió Claude a petición de Martín**): template literal de varias líneas con la parte de arriba de la tarjeta (media, meta, título, pitch, facts). Comprobado: 3 tarjetas, sin scroll horizontal a 375px.
+- Arreglos (2026-12-03, Claude, a petición de Martín): función `formatDate` (`2024-12` → «Dic 2024», con `split` y desestructuración), función `fact(label, value)` que no pinta datos vacíos/`null` (`if (!value)`), y condición `project.featured && project.pitch` para no pintar todavía Dissonant ni Ludophatik (sin datos ni portada). Explicarle las tres cosas mañana.
+- 6c-5 ✅ (2026-12-03, **Claude, a petición de Martín**, para quitar la tarjeta duplicada): `listItems()` con `.map(...).join("")` para `tech` y `contributions`; `links()` con `let` + `+=` que solo crea los botones con enlace (itch → «Jugar en itch.io», gdd → «Leer GDD», github → «Ver código»); `credit` con operador ternario; campo nuevo `coverAlt` en `projects.js` (con `||` de respaldo «Captura de …»). **Tarjeta estática borrada** de `index.html`: ahora la de Elementals sale solo de `render.js`. Comprobado a escritorio y 375px, `.reveal` funciona.
+- **Mañana:** explicarle a Martín todo lo de 6c-4 y 6c-5 (no lo escribió él): `formatDate`, `fact`, `listItems`/`.map`, `links`, ternario, `||`. Después: tarjetas pequeñas para los no destacados (ejercicio para él) y datos de Dissonant y Ludophatik. Al empezar la sesión, recordarle a Martín qué hace el código del 6c-4, ya que no lo escribió él.
+- ⚠️ Lección: el 2026-12-02 VS Code guardó una versión vieja de `index.html` (borraba Contacto) tras un aviso de «archivo más nuevo»; se detectó revisando el diff antes del commit. Revisar siempre el diff antes de que haga commit.
+
+Después: datos de Dissonant y Ludophatik. Portada hecha: `assets/projects/elementals/cover.jpg`. (Detalles mínimos opcionales: espacio tras la coma en el `clamp` de `.xp-card`, línea en blanco antes del comentario «Experiencia».)
 
 **Vista previa:** en el PC de casa hay Python (`python -m http.server 5500`); en el de la oficina no hay Python y se usa un servidor PowerShell desde `.claude/launch.json` (el script está en la carpeta temporal de la sesión; si desaparece, hay que regenerarlo).
 
