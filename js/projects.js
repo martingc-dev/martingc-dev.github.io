@@ -19,15 +19,22 @@ window.PROJECTS = [
     featured: true,
     date: "2024-12",
     genre: "Roguelike deck-building",
-    role: "",            // TODO: tu rol
-    team: null,          // TODO: nº de personas
-    duration: "",        // TODO: p. ej. "4 meses"
-    tech: ["Unity", "C#"],
-    pitch: "",           // TODO: una frase sobre el juego
-    contributions: [],   // TODO: qué hiciste tú (viñetas)
-    cover: "assets/projects/elementals/cover.webp",
+    role: "Game Designer & Programmer",
+    team: "En solitario",
+    duration: "3–4 meses",
+    tech: ["Unity", "C#", "ScriptableObjects"],
+    pitch: "Combate por turnos con cartas, inspirado en Slay the Spire y construido desde cero en Unity como Trabajo Fin de Máster.",
+    contributions: [
+      "<strong>Diseñé y programé el juego en solitario</strong> como Trabajo Fin de Máster (EVAD), desde el GDD hasta la build final.",
+      "<strong>Programé el combate por turnos con cartas:</strong> mazo, mano, energía, efectos de estado e intenciones de los enemigos, con ScriptableObjects para añadir contenido sin tocar el código.",
+      "<strong>Programé la estructura roguelike:</strong> mapa ramificado procedural (a partir de un tutorial), tienda, tesoros, zonas de descanso y logros.",
+      "<strong>Diseñé el contenido:</strong> 17 cartas, 11 enemigos (7 menores, 2 élites y 2 jefes) y 2 niveles.",
+      "<strong>Añadí opciones de accesibilidad:</strong> tamaño de texto ajustable y filtros para daltonismo."
+    ],
+    credit: "Arte: assets de terceros (itch.io)",
+    cover: "assets/projects/elementals/cover.jpg",
     preview: "assets/projects/elementals/preview.webm",
-    links: { itch: "https://mrlegotl.itch.io/elementals", github: "" }
+    links: { itch: "https://mrlegotl.itch.io/elementals", github: "", gdd: "assets/projects/elementals/GDD_Elementals.pdf" }
   },
   {
     slug: "dissonant",
