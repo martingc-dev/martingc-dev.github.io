@@ -54,7 +54,7 @@ Campos de un proyecto: `slug, title, featured, date, genre, role, team, duration
 
 ## Perfil (datos para los textos)
 - Trabaja en **Super Monkey Studio** en **Skuld**: Tower Defense de acción por oleadas, mitología nórdica. En desarrollo, **sin material público** (no inventar imágenes ni detalles).
-- Formación: Grado Superior en Animación 3D, Juegos y Entornos Interactivos; Máster en Diseño y Programación de Videojuegos (EVAD).
+- Formación: Grado Superior en Animación 2D, Juegos y Entornos Interactivos (2D confirmado por Martín); Máster en Diseño y Programación de Videojuegos (EVAD).
 - Premios: Mejor Diseño en la EVAD Global Game Jam 2024; Top 8 en la VI GameJam Cultura Abierta 2024.
 - Proyectos: Elementals (dic 2024, roguelike deck-building) ⭐, Dissonant (jun 2024, aventura) ⭐, Ludophatik (mar 2024, shooter) ⭐, Save The Sausage (mar 2024, arcade), Endless Crusade (dic 2023, endless runner), Fuente de Neptuno (feb 2023, shooter por oleadas). ⭐ = destacado propuesto; confirmar con Martín.
 
@@ -86,7 +86,13 @@ _Última actualización: 2026-11-23_
 
 **Vista previa:** en el PC de casa hay Python (`python -m http.server 5500`); en el de la oficina no hay Python y se usa un servidor PowerShell desde `.claude/launch.json` (el script está en la carpeta temporal de la sesión; si desaparece, hay que regenerarlo).
 
-Skuld: Martín está en Super Monkey Studio desde **2024**.
+Skuld: Martín está en Super Monkey Studio desde **enero 2024** (miembro del equipo, no cofundador; el estudio se constituyó en marzo 2024; su LinkedIn dice marzo → se le recomendó cambiarlo a enero). Máster EVAD: oct 2023 – dic 2024.
+
+**LinkedIn:** https://www.linkedin.com/in/martingarciacurto
+
+**Segundo trabajo actual:** Instructor Experto en EVAD (Málaga, presencial), oct 2026 – actualidad: curso «Programación Avanzada I» para alumnos de 7 a 16 años (corregido también en LinkedIn el 2026-12-02); lógica de programación y desarrollo de videojuegos con Unity / C#. Va en el CV debajo de Super Monkey Studio; pendiente decidir si añadirlo a la sección Experiencia del portfolio. Vive en **Málaga**.
+
+**Candidatura en curso (2026-12-02):** oferta de UNIR «Programador/a para videojuego pixel art (Unity o Unreal)», remoto, vía LinkedIn. Encaja (piden su Grado Superior, Unity/C#, Git, 2D, UI, guardado). No ha usado cámara pixel-perfect ni tilemaps (puede aprenderlo). Plan paso a paso: 1) ✅ CV actualizado en Canva (2026-12-02; enlaces comprobados; CV web subido a `assets/cv/`, pendiente de commit) (Claude le dio los textos: título Game Designer & Gameplay Programmer, Skuld como experiencia, Elementals como proyecto, habilidades técnicas, sin tienda/bachillerato/marketing; dos PDF: con teléfono para solicitudes y **sin teléfono ni calle para la web** → `assets/cv/Martin-Garcia-Curto-CV.pdf`); 2) sección Contacto; 3) imagen de Elementals; 4) foto; 5) revisar CV; 6) carta; 7) solicitar. Estos arreglos urgentes los hace Claude, no son ejercicios.
 
 **Hecho:** base del sitio (header fijo, menú móvil, footer, tokens CSS, animaciones) y portada completa. Datos de los 6 proyectos en `js/projects.js` con huecos `TODO`.
 

@@ -15,7 +15,7 @@ window.SITE = {
 
   education: [
     { title: "Máster en Diseño y Programación de Videojuegos", center: "EVAD", year: "" },
-    { title: "Grado Superior en Animación 3D, Juegos y Entornos Interactivos", center: "", year: "" }
+    { title: "Grado Superior en Animación 2D, Juegos y Entornos Interactivos", center: "IES Profesor Tierno Galván", year: "" }
   ],
 
   awards: [
@@ -25,7 +25,7 @@ window.SITE = {
 
   contact: {
     email: "",                                   // TODO: email público de contacto
-    linkedin: "",                                // TODO: URL de tu perfil
+    linkedin: "https://www.linkedin.com/in/martingarciacurto",
     github: "https://github.com/martingc-dev",
     itch: "https://mrlegotl.itch.io"
   }
