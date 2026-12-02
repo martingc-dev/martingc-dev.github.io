@@ -421,6 +421,47 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--accent);
 }
 
+/* ---------- Contacto ---------- */
+.contact{
+  margin-top: 32px;
+  max-width: 720px;
+}
+
+.contact__text{
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.contact__text strong{
+  color: var(--text);
+}
+
+.contact__email{
+  display: inline-block;
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 4.2vw, 1.9rem);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  border-bottom: 2px solid transparent;
+  transition: border-color .25s;
+}
+
+.contact__email:hover{
+  border-color: var(--accent);
+}
+
+.contact__links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact__place{
+  margin-top: 28px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer { padding-block: 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
 

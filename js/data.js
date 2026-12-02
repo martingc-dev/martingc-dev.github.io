@@ -24,7 +24,7 @@ window.SITE = {
   ],
 
   contact: {
-    email: "",                                   // TODO: email público de contacto
+    email: "martingarciacurto@gmail.com",
     linkedin: "https://www.linkedin.com/in/martingarciacurto",
     github: "https://github.com/martingc-dev",
     itch: "https://mrlegotl.itch.io"
