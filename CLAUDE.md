@@ -11,6 +11,7 @@ Que un reclutador entienda en menos de 30 segundos quién es, qué sabe hacer y 
 ## Forma de trabajar (importante)
 - **Martín quiere aprender HTML/CSS/JS escribiendo él el código** (desde 2026-11-20). Claude actúa de tutor: explica el concepto, propone el ejercicio, revisa lo que Martín escribe y da pistas. **No escribir el código por él** salvo que lo pida expresamente. La base y la portada actuales las escribió Claude; Martín decidió **mantenerlas** (no empezar de cero) y escribir él todo lo demás. Antes de su primera sección, Claude le explica el código de la portada.
 - **Erratas, espacios, sangría y guiones los corrige Claude directamente** (pedido por Martín el 2026-11-24) y le dice qué ha cambiado. Los errores de concepto (estructura, etiquetas, clases, CSS) se los explica para que los corrija él.
+- **Desde 2026-12-04:** Claude aplica directamente **todas** las correcciones de su código (no solo erratas) y le dice qué ha cambiado. En los ejercicios nuevos, Martín prefiere que se le dé **el código exacto que tiene que escribir, explicado línea a línea** (con analogías de C#/Unity), en lugar de pistas abiertas.
 - Se avanza **sección por sección**: construir una, enseñarla, esperar aprobación o cambios, y solo entonces pasar a la siguiente.
 - Al proponer textos: dar una lista corta de opciones + una recomendación razonada.
 - Si Martín descarta una opción pero quiere conservarla, guardarla como comentario HTML junto al texto elegido.
@@ -63,7 +64,7 @@ Campos de un proyecto: `slug, title, featured, date, genre, role, team, duration
 - Frase de la portada: «Game designer que programa. / Programador que piensa en el jugador.» Alternativa guardada en un comentario de `index.html`: «Del documento de diseño al código jugable, en Unity y C#.»
 
 ## Estado actual
-_Última actualización: 2026-12-03_
+_Última actualización: 2026-12-04_
 
 **Publicado:** repo público `martingc-dev/martingc-dev.github.io`, Pages desde `main` / `(root)`. En línea en https://martingc-dev.github.io (verificado 2026-11-19).
 
@@ -89,7 +90,9 @@ _Última actualización: 2026-12-03_
 - 6c-4 ✅ (2026-12-03, **lo escribió Claude a petición de Martín**): template literal de varias líneas con la parte de arriba de la tarjeta (media, meta, título, pitch, facts). Comprobado: 3 tarjetas, sin scroll horizontal a 375px.
 - Arreglos (2026-12-03, Claude, a petición de Martín): función `formatDate` (`2024-12` → «Dic 2024», con `split` y desestructuración), función `fact(label, value)` que no pinta datos vacíos/`null` (`if (!value)`), y condición `project.featured && project.pitch` para no pintar todavía Dissonant ni Ludophatik (sin datos ni portada). Explicarle las tres cosas mañana.
 - 6c-5 ✅ (2026-12-03, **Claude, a petición de Martín**, para quitar la tarjeta duplicada): `listItems()` con `.map(...).join("")` para `tech` y `contributions`; `links()` con `let` + `+=` que solo crea los botones con enlace (itch → «Jugar en itch.io», gdd → «Leer GDD», github → «Ver código»); `credit` con operador ternario; campo nuevo `coverAlt` en `projects.js` (con `||` de respaldo «Captura de …»). **Tarjeta estática borrada** de `index.html`: ahora la de Elementals sale solo de `render.js`. Comprobado a escritorio y 375px, `.reveal` funciona.
-- **Mañana:** explicarle a Martín todo lo de 6c-4 y 6c-5 (no lo escribió él): `formatDate`, `fact`, `listItems`/`.map`, `links`, ternario, `||`. Después: tarjetas pequeñas para los no destacados (ejercicio para él) y datos de Dissonant y Ludophatik. Al empezar la sesión, recordarle a Martín qué hace el código del 6c-4, ya que no lo escribió él.
+- 2026-12-04: explicado a Martín todo `render.js` (funciones, `split`/desestructuración, `!value`, `.map`/`.join`, `let`/`+=`, ternario, `||`) con preguntas de comprobación; lo entendió (fallos menores: `return` sale antes; `listItems` devuelve texto, no lista).
+- 6c-6 ✅ (2026-12-04): tarjetas pequeñas «Otros proyectos» (`<h3>` + `<div class="minis" id="others">` en `index.html`, escrito por Martín; `if (featured) { if (pitch) … } else { article.mini }` en `render.js`, empezado por Martín y terminado por Claude a petición suya: se lió con nombres `other`/`others`). Salen sin estilo y con imagen rota (faltan portadas). 6c-7 ✅ (2026-12-04): CSS de `.minis` (`repeat(3, 1fr)` → 1 columna a 860px) y `.mini` (tarjeta, img 16/10 con fondo `--surface-2`, h4, botón), escrito por Martín con el código explicado. Comprobado: 3 columnas a 1366px, 1 a 375px, sin scroll horizontal. **Siguiente:** portadas de los 3 proyectos pequeños (ahora salen rotas: `cover.webp` no existe) y datos de Dissonant y Ludophatik; luego Premios y Habilidades.
+- (Hecho) explicarle a Martín todo lo de 6c-4 y 6c-5 (no lo escribió él): `formatDate`, `fact`, `listItems`/`.map`, `links`, ternario, `||`. Después: tarjetas pequeñas para los no destacados (ejercicio para él) y datos de Dissonant y Ludophatik. Al empezar la sesión, recordarle a Martín qué hace el código del 6c-4, ya que no lo escribió él.
 - ⚠️ Lección: el 2026-12-02 VS Code guardó una versión vieja de `index.html` (borraba Contacto) tras un aviso de «archivo más nuevo»; se detectó revisando el diff antes del commit. Revisar siempre el diff antes de que haga commit.
 
 Después: datos de Dissonant y Ludophatik. Portada hecha: `assets/projects/elementals/cover.jpg`. (Detalles mínimos opcionales: espacio tras la coma en el `clamp` de `.xp-card`, línea en blanco antes del comentario «Experiencia».)

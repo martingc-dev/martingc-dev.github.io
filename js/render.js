@@ -1,6 +1,7 @@
 /* render.js · crea las tarjetas de proyectos */
 const projects = window.PROJECTS;
 const featuredList = document.getElementById("featured");
+const othersList = document.getElementById("others");
 
 /* Convierte "2024-12" en "Dic 2024" */
 const MONTHS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -39,29 +40,42 @@ function links(project) {
 }
 
 projects.forEach((project) => {
-    // De momento solo se pintan los proyectos con datos (los que tienen frase)
-    if (project.featured && project.pitch) {
+    if (project.featured) {
+        // Destacados: tarjeta grande. De momento solo los que tienen datos (frase)
+        if (project.pitch) {
+            const html = `
+              <article class="project reveal">
+                <div class="project__media">
+                  <img src="${project.cover}" alt="${project.coverAlt || "Captura de " + project.title}" loading="lazy">
+                </div>
+                <div class="project__body">
+                  <p class="project__meta mono">${formatDate(project.date)} · ${project.genre}</p>
+                  <h3 class="project__title">${project.title}</h3>
+                  <p class="project__pitch">${project.pitch}</p>
+                  <ul class="project__facts">
+                    ${fact("Rol", project.role)}
+                    ${fact("Equipo", project.team)}
+                    ${fact("Duración", project.duration)}
+                  </ul>
+                  <ul class="project__tags">${listItems(project.tech)}</ul>
+                  <ul class="project__list">${listItems(project.contributions)}</ul>
+                  ${project.credit ? `<p class="project__credit">${project.credit}</p>` : ""}
+                  <div class="project__links">${links(project)}</div>
+                </div>
+              </article>
+            `;
+            featuredList.insertAdjacentHTML("beforeend", html);
+        }
+    } else {
+        // Otros proyectos: tarjeta pequeña
         const html = `
-          <article class="project reveal">
-            <div class="project__media">
-              <img src="${project.cover}" alt="${project.coverAlt || "Captura de " + project.title}" loading="lazy">
-            </div>
-            <div class="project__body">
-              <p class="project__meta mono">${formatDate(project.date)} · ${project.genre}</p>
-              <h3 class="project__title">${project.title}</h3>
-              <p class="project__pitch">${project.pitch}</p>
-              <ul class="project__facts">
-                ${fact("Rol", project.role)}
-                ${fact("Equipo", project.team)}
-                ${fact("Duración", project.duration)}
-              </ul>
-              <ul class="project__tags">${listItems(project.tech)}</ul>
-              <ul class="project__list">${listItems(project.contributions)}</ul>
-              ${project.credit ? `<p class="project__credit">${project.credit}</p>` : ""}
-              <div class="project__links">${links(project)}</div>
-            </div>
+          <article class="mini reveal">
+            <img src="${project.cover}" alt="Captura de ${project.title}" loading="lazy">
+            <h4>${project.title}</h4>
+            <p class="mono">${formatDate(project.date)} · ${project.genre}</p>
+            <div>${links(project)}</div>
           </article>
         `;
-        featuredList.insertAdjacentHTML("beforeend", html);
+        othersList.insertAdjacentHTML("beforeend", html);
     }
 });

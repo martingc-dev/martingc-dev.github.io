@@ -421,6 +421,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--accent);
 }
 
+/* ---------- Otros Proyectos ---------- */
+.minis{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.mini{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.mini img{
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.mini h4{
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-top: 14px;
+}
+
+.mini .btn{
+  margin-top: 14px;
+}
+
+@media (max-width: 860px){
+  .minis{
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Contacto ---------- */
 .contact{
   margin-top: 32px;
