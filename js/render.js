@@ -70,7 +70,7 @@ projects.forEach((project) => {
         // Otros proyectos: tarjeta pequeña
         const html = `
           <article class="mini reveal">
-            <img src="${project.cover}" alt="Captura de ${project.title}" loading="lazy">
+            <img src="${project.cover}" alt="${project.coverAlt || "Captura de " + project.title}" loading="lazy">
             <h4>${project.title}</h4>
             <p class="mono">${formatDate(project.date)} · ${project.genre}</p>
             <div>${links(project)}</div>
